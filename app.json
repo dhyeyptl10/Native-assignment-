@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "Smart Field Survey",
+    "slug": "smart-field-survey-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "fieldsurvey",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#0F172A"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dhyey.fieldsurvey",
+      "infoPlist": {
+        "NSCameraUsageDescription": "We need camera access to capture site inspection photos.",
+        "NSLocationWhenInUseUsageDescription": "We need your location to tag survey sites accurately.",
+        "NSContactsUsageDescription": "We need contacts access to link a client contact to your survey."
+      }
+    },
+    "android": {
+      "package": "com.dhyey.fieldsurvey",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F172A"
+      },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "READ_CONTACTS"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Field Survey to access your camera to capture inspection photos."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Field Survey to use your location to tag survey sites."
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Allow Field Survey to access contacts to link clients."
+        }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      }
+    }
+  }
+}
